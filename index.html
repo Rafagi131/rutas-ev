@@ -2,9 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="rutaev-version" content="4.4-pages">
+<meta name="rutaev-version" content="4.5-pages">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>We're off! · Ruta EV · v4.4</title>
+<title>We're off! · Ruta EV · v4.5</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.1/dist/maplibre-gl.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Montserrat:wght@400;500;600;700;800;900&display=swap">
 <style>
@@ -465,6 +465,7 @@ body{line-height:var(--interlineado)}
 #estado-mapa-prueba{font-size:11px;color:var(--mute)}
 
 .reve-compacto p{margin:5px 0;line-height:1.35}.reve-compacto .acciones-estacion{margin:8px 0;gap:8px}.reve-compacto>.detalle-resultados{margin-top:8px}
+.conexion-reve-dialogo{max-width:400px;width:calc(100% - 32px);border:1px solid var(--line);border-radius:20px;padding:22px;background:var(--solid);color:var(--ink);font:inherit}.conexion-reve-dialogo::backdrop{background:#0007}.conexion-reve-dialogo h3{margin:0 0 12px}.conexion-reve-dialogo input{width:100%;box-sizing:border-box}.conexion-reve-dialogo .acciones-estacion{display:flex;gap:12px;margin-top:12px}#conexion-reve button{margin:8px 8px 0 0}
 </style>
 <style>
 /* Prueba de dirección visual: superficies cálidas y relieves suaves. */
@@ -1021,22 +1022,12 @@ body:has(#progreso-cargadores:not([hidden])) #estado:not(.error){display:none}
         </div></details>
       </div>
     </details>
-    <details name="panel-configuracion" class="grupo" id="laboratorio-reve" hidden>
-      <summary><span class="icono-grupo" aria-hidden="true">＋</span><span class="texto-grupo"><strong>REVE · En pruebas</strong><small>Conexión y datos de cargadores</small></span><span class="flecha" aria-hidden="true">⌄</span></summary>
-      <div class="contenido-grupo">
-        <p class="ayuda">La v2 tiene sus propios ajustes e historial. Las rutas siguen usando Open Charge Map mientras validamos REVE.</p>
-        <button type="button" id="reve-comprobar">Comprobar servicio REVE</button>
-        <button type="button" id="reve-catalogo" disabled>Consultar catálogo REVE</button>
-        <button type="button" id="reve-validacion">Ver estaciones contrastadas</button><button type="button" id="estudio-ida">Migjorn 4 · Ver ida</button><button type="button" id="estudio-vuelta">Migjorn 4 · Ver vuelta</button><div id="estudio-mapa" style="height:260px;margin:10px 0" hidden aria-label="Mapa del estudio por Migjorn 4"></div><div id="estudio-resumen" class="ayuda" aria-live="polite"></div><div id="reve-estaciones" class="ayuda" aria-live="polite"></div>
-        <p id="reve-estado" class="ayuda" role="status">Pendiente de comprobar. La clave se configura solo en el servidor.</p>
-        <p class="ayuda">Se muestran las tarifas REVE completas disponibles por conector. La comparación con Kia Charge sigue pendiente.</p>
-      </div>
-    </details>
+    <details name="panel-configuracion" class="grupo" id="conexion-reve"><summary><span class="icono-grupo" aria-hidden="true">ϟ</span><span class="texto-grupo"><strong>Estados REVE</strong><small id="conexion-reve-estado">Sin conectar · estados sin confirmar</small></span><span class="flecha" aria-hidden="true">⌄</span></summary><div class="contenido-grupo"><p class="ayuda">Consulta disponibles, ocupados, reservados y averiados. Caché de hasta 12 min; no garantiza disponibilidad al llegar.</p><button type="button" class="mini" id="conexion-reve-abrir">Conectar REVE</button><button type="button" class="mini" id="conexion-reve-salir" hidden>Desconectar</button></div></details>
     <details name="panel-configuracion" class="grupo" id="favoritos-panel"><summary><span class="icono-grupo" aria-hidden="true">☆</span><span class="texto-grupo"><strong>Estaciones favoritas</strong><small id="favoritos-resumen">Tus paradas para futuros viajes</small></span><span class="flecha" aria-hidden="true">⌄</span></summary><div class="contenido-grupo"><p class="ayuda">Los favoritos no añaden puntos obligatorios ni paradas. Solo podrán aparecer como recarga si el cálculo encuentra esa estación entre los cargadores viables. No se fuerza su selección.</p><div id="favoritos-lista"></div><p id="favoritos-estado" class="ayuda" role="status"></p><div id="favorito-migjorn"></div></div></details>
     </div>
   </details>
   <details name="panel-principal" class="grupo" id="historial" hidden><summary><span class="icono-grupo" aria-hidden="true">↶</span><span class="texto-grupo"><strong>Viajes recientes</strong><small id="resumen-historial">Recuperar un viaje guardado</small></span><span class="flecha" aria-hidden="true">⌄</span></summary><section id="viajes" class="contenido-grupo"></section></details>
-  <details name="panel-principal" class="grupo creditos-app"><summary><span class="icono-grupo" aria-hidden="true">i</span><span class="texto-grupo"><strong>Información y créditos</strong></span><span class="flecha" aria-hidden="true">⌄</span></summary><p><strong>Versión 4.4 · Open Charge Map y REVE · Europa</strong><br>Idea y desarrollo propiedad de Rafa Galdó</p><p><a href="datos-recarga-4.21.md" target="_blank" rel="noopener">Revisión, fuentes y límites de los datos de recarga</a></p><p>Portugal: catálogo oficial de <a href="https://www.mobie.pt/portal-de-dados-mobi.e/mobi.data" target="_blank" rel="noopener">MOBI.E / NAP Portugal</a>, copia fechada del 19/11/2026; no consulta estados en directo. <a href="datos-mobie.md" target="_blank" rel="noopener">Revisión de los datos portugueses</a>.</p><p>Búsqueda de direcciones: <a href="https://photon.komoot.io/" target="_blank" rel="noopener">Photon</a>. Datos geográficos: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. Las estimaciones de viaje no incluyen tráfico en directo.</p><details class="detalle-resultados" id="cobertura-europa"><summary><span>Europa · Fuentes gratuitas</span><span class="apertura-europa" aria-hidden="true">⌄</span></summary><p class="ayuda">Rutas por carretera y búsqueda internacional de cargadores: España, Portugal, Francia, Alemania, Italia, Benelux, Austria, Suiza, Reino Unido, Irlanda y países nórdicos, según cobertura de OpenStreetMap/OSRM y Open Charge Map. Escribe el país para evitar localidades homónimas.</p><p class="ayuda">La presencia en el mapa no confirma disponibilidad ni varios puntos operativos. El catálogo publicado es una captura fechada y no se actualiza automáticamente desde el teléfono. Los estados recientes se consultan desde la ficha de recarga cuando el servicio REVE está configurado; si no está disponible se indica expresamente. Tarifas y métodos de pago se muestran cuando REVE los publica. El precio aplicable depende de la tarifa, el conector y tu contrato o aplicación. Los estados recientes requieren el servicio REVE configurado; si falla se indica que no se han confirmado. Los servicios sin datos no se infieren del nombre.</p><p class="ayuda">Irlanda y Reino Unido: puedes planificar sus tramos de carretera. Los cruces en ferry o tren se planifican por separado; no se incluyen reservas, horarios ni coste de la travesía.</p></details></details>
+  <details name="panel-principal" class="grupo creditos-app"><summary><span class="icono-grupo" aria-hidden="true">i</span><span class="texto-grupo"><strong>Información y créditos</strong></span><span class="flecha" aria-hidden="true">⌄</span></summary><p><strong>Versión 4.5 · Open Charge Map y REVE · Europa</strong><br>Idea y desarrollo propiedad de Rafa Galdó</p><p><a href="datos-recarga-4.21.md" target="_blank" rel="noopener">Revisión, fuentes y límites de los datos de recarga</a></p><p>Portugal: catálogo oficial de <a href="https://www.mobie.pt/portal-de-dados-mobi.e/mobi.data" target="_blank" rel="noopener">MOBI.E / NAP Portugal</a>, copia fechada del 19/11/2026; no consulta estados en directo. <a href="datos-mobie.md" target="_blank" rel="noopener">Revisión de los datos portugueses</a>.</p><p>Búsqueda de direcciones: <a href="https://photon.komoot.io/" target="_blank" rel="noopener">Photon</a>. Datos geográficos: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. Las estimaciones de viaje no incluyen tráfico en directo.</p><details class="detalle-resultados" id="cobertura-europa"><summary><span>Europa · Fuentes gratuitas</span><span class="apertura-europa" aria-hidden="true">⌄</span></summary><p class="ayuda">Rutas por carretera y búsqueda internacional de cargadores: España, Portugal, Francia, Alemania, Italia, Benelux, Austria, Suiza, Reino Unido, Irlanda y países nórdicos, según cobertura de OpenStreetMap/OSRM y Open Charge Map. Escribe el país para evitar localidades homónimas.</p><p class="ayuda">La presencia en el mapa no confirma disponibilidad ni varios puntos operativos. El catálogo publicado es una captura fechada y no se actualiza automáticamente desde el teléfono. Los estados recientes se consultan desde la ficha de recarga cuando el servicio REVE está configurado; si no está disponible se indica expresamente. Tarifas y métodos de pago se muestran cuando REVE los publica. El precio aplicable depende de la tarifa, el conector y tu contrato o aplicación. Los estados recientes requieren el servicio REVE configurado; si falla se indica que no se han confirmado. Los servicios sin datos no se infieren del nombre.</p><p class="ayuda">Irlanda y Reino Unido: puedes planificar sus tramos de carretera. Los cruces en ferry o tren se planifican por separado; no se incluyen reservas, horarios ni coste de la travesía.</p></details></details>
 </section>
 <section id="datos" class="panel oculto">
   <div id="barra"><div class="titulos-ruta"><p id="localidades-ruta"></p><h2>Ruta seleccionada</h2></div><div class="acciones-ruta"><button id="abrir" class="oculto" aria-label="Editar viaje">editar</button><button id="plegar" aria-label="Plegar resultados" aria-expanded="true">−</button></div></div>
@@ -1044,7 +1035,7 @@ body:has(#progreso-cargadores:not([hidden])) #estado:not(.error){display:none}
 </section>
 
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.1/dist/maplibre-gl.js"></script>
-<script>window.RevePrueba=true;window.ReveServicio=false;</script><script>
+<script>window.RevePrueba=true;window.ReveServicio=true;window.ReveRemoto=true;</script><script>
 // Símbolo propio de estación eléctrica: identifica una recarga, no su disponibilidad.
 const ICONO_RECARGA = '<svg class="icono-recarga" viewBox="0 0 16 20" fill="currentColor" aria-hidden="true"><path d="M9 0 1 11h6l-1 9 9-12H9z"/></svg>';
 /* Adaptación de las operaciones de dibujo de Ruta EV a MapLibre nativo.
@@ -3213,6 +3204,6 @@ function mostrarOpcion(sesion, op) {
 }
 </script>
 <script>pintarFavoritos();</script>
-<script type="module" src="reve/informacion.js?v=4.4"></script>
+<script type="module" src="reve/informacion.js?v=4.5"></script>
 </body>
 </html>
