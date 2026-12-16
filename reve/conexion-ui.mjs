@@ -1,4 +1,4 @@
-import {crearConexion} from './conexion-cliente.mjs?v=4.5-sesion';
+import {crearConexion} from './conexion-cliente.mjs?v=4.6-sesion';
 let storage;try{storage=localStorage;}catch{}
 export const conexion=crearConexion({storage});
 let dialogo,promesa,resolver;

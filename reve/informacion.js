@@ -1,4 +1,4 @@
-import {conexion,abrirConexion} from './conexion-ui.mjs?v=4.5-sesion';
+import {conexion,abrirConexion} from './conexion-ui.mjs?v=4.6-sesion';
 import {cotizarEstacion,compararCostes} from './coste.mjs';
 import {evaluarAcceso,accesoInicial,validarEstados} from './acceso.mjs';
 const BASE=new URL('./',import.meta.url),cache=new Map(),evitadas=new Set(),recientes=new Map();let todasTarifas;

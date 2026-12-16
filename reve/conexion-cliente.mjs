@@ -1,4 +1,4 @@
-import {consultarEstadoREVE} from './estado-cliente.mjs?v=4.5-sesion';
+import {consultarEstadoREVE} from './estado-cliente.mjs?v=4.6-sesion';
 export const BASE_REVE='https://rutaev-reve-prueba.rafagi.workers.dev';
 export const DURACION_RECORDADA=30*86400000;
 export function crearConexion({storage,fetcher=(...a)=>fetch(...a),ahora=Date.now,base=BASE_REVE}={}){
