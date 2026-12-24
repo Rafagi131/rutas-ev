@@ -2,9 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="rutaev-version" content="4.6-pages">
+<meta name="rutaev-version" content="4.7-pages">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>We're off! · Ruta EV · v4.6</title>
+<title>We're off! · Ruta EV · v4.7</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.1/dist/maplibre-gl.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Montserrat:wght@400;500;600;700;800;900&display=swap">
 <style>
@@ -927,7 +927,7 @@ body:has(#progreso-cargadores:not([hidden])) #estado:not(.error){display:none}
 #formulario .selectores-trayecto.acciones-cabecera{
   width:100%;justify-content:flex-end;flex-wrap:wrap;gap:14px 6px;
 }
-</style></head>
+</style><style>.titulo-con-cerca{display:flex;align-items:flex-start;gap:10px;justify-content:space-between}.titulo-con-cerca strong{flex:1;min-width:0}.boton-cerca{display:inline-flex;align-items:center;justify-content:center;flex:none;padding:7px 12px;border-radius:12px;background:var(--bg);color:var(--ink);box-shadow:var(--relieve);font-family:inherit;font-weight:700;font-size:12px;line-height:1.3;text-decoration:none}.boton-cerca:focus-visible{outline:2px solid #1769c9;outline-offset:3px}</style></head>
 <body><dialog id="confirmar-borrado" aria-labelledby="titulo-borrado"><h2 id="titulo-borrado">¿Borrar los viajes guardados?</h2><p id="texto-borrado">Se borrará el historial de este navegador. No se puede deshacer.</p><div class="acciones-confirmacion"><button type="button" id="cancelar-borrado" autofocus>Cancelar</button><button type="button" id="aceptar-borrado">Borrar viajes</button></div></dialog>
 <header class="marca-app" aria-label="We're off! · ruta EV">
   <button class="marca-inicio" id="marca-inicio" type="button" aria-label="We're off! · Abrir planificación">
@@ -1027,7 +1027,7 @@ body:has(#progreso-cargadores:not([hidden])) #estado:not(.error){display:none}
     </div>
   </details>
   <details name="panel-principal" class="grupo" id="historial" hidden><summary><span class="icono-grupo" aria-hidden="true">↶</span><span class="texto-grupo"><strong>Viajes recientes</strong><small id="resumen-historial">Recuperar un viaje guardado</small></span><span class="flecha" aria-hidden="true">⌄</span></summary><section id="viajes" class="contenido-grupo"></section></details>
-  <details name="panel-principal" class="grupo creditos-app"><summary><span class="icono-grupo" aria-hidden="true">i</span><span class="texto-grupo"><strong>Información y créditos</strong></span><span class="flecha" aria-hidden="true">⌄</span></summary><p><strong>Versión 4.6 · Open Charge Map y REVE · Europa</strong><br>Idea y desarrollo propiedad de Rafa Galdó</p><p><a href="datos-recarga-4.21.md" target="_blank" rel="noopener">Revisión, fuentes y límites de los datos de recarga</a></p><p>Portugal: catálogo oficial de <a href="https://www.mobie.pt/portal-de-dados-mobi.e/mobi.data" target="_blank" rel="noopener">MOBI.E / NAP Portugal</a>, copia fechada del 19/11/2026; no consulta estados en directo. <a href="datos-mobie.md" target="_blank" rel="noopener">Revisión de los datos portugueses</a>.</p><p>Búsqueda de direcciones: <a href="https://photon.komoot.io/" target="_blank" rel="noopener">Photon</a>. Datos geográficos: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. Las estimaciones de viaje no incluyen tráfico en directo.</p><details class="detalle-resultados" id="cobertura-europa"><summary><span>Europa · Fuentes gratuitas</span><span class="apertura-europa" aria-hidden="true">⌄</span></summary><p class="ayuda">Rutas por carretera y búsqueda internacional de cargadores: España, Portugal, Francia, Alemania, Italia, Benelux, Austria, Suiza, Reino Unido, Irlanda y países nórdicos, según cobertura de OpenStreetMap/OSRM y Open Charge Map. Escribe el país para evitar localidades homónimas.</p><p class="ayuda">La presencia en el mapa no confirma disponibilidad ni varios puntos operativos. El catálogo publicado es una captura fechada y no se actualiza automáticamente desde el teléfono. Los estados recientes se consultan desde la ficha de recarga cuando el servicio REVE está configurado; si no está disponible se indica expresamente. Tarifas y métodos de pago se muestran cuando REVE los publica. El precio aplicable depende de la tarifa, el conector y tu contrato o aplicación. Los estados recientes requieren el servicio REVE configurado; si falla se indica que no se han confirmado. Los servicios sin datos no se infieren del nombre.</p><p class="ayuda">Irlanda y Reino Unido: puedes planificar sus tramos de carretera. Los cruces en ferry o tren se planifican por separado; no se incluyen reservas, horarios ni coste de la travesía.</p></details></details>
+  <details name="panel-principal" class="grupo creditos-app"><summary><span class="icono-grupo" aria-hidden="true">i</span><span class="texto-grupo"><strong>Información y créditos</strong></span><span class="flecha" aria-hidden="true">⌄</span></summary><p><strong>Versión 4.7 · Open Charge Map y REVE · Europa</strong><br>Idea y desarrollo propiedad de Rafa Galdó</p><p><a href="datos-recarga-4.21.md" target="_blank" rel="noopener">Revisión, fuentes y límites de los datos de recarga</a></p><p>Portugal: catálogo oficial de <a href="https://www.mobie.pt/portal-de-dados-mobi.e/mobi.data" target="_blank" rel="noopener">MOBI.E / NAP Portugal</a>, copia fechada del 19/11/2026; no consulta estados en directo. <a href="datos-mobie.md" target="_blank" rel="noopener">Revisión de los datos portugueses</a>.</p><p>Búsqueda de direcciones: <a href="https://photon.komoot.io/" target="_blank" rel="noopener">Photon</a>. Datos geográficos: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. Las estimaciones de viaje no incluyen tráfico en directo.</p><details class="detalle-resultados" id="cobertura-europa"><summary><span>Europa · Fuentes gratuitas</span><span class="apertura-europa" aria-hidden="true">⌄</span></summary><p class="ayuda">Rutas por carretera y búsqueda internacional de cargadores: España, Portugal, Francia, Alemania, Italia, Benelux, Austria, Suiza, Reino Unido, Irlanda y países nórdicos, según cobertura de OpenStreetMap/OSRM y Open Charge Map. Escribe el país para evitar localidades homónimas.</p><p class="ayuda">La presencia en el mapa no confirma disponibilidad ni varios puntos operativos. El catálogo publicado es una captura fechada y no se actualiza automáticamente desde el teléfono. Los estados recientes se consultan desde la ficha de recarga cuando el servicio REVE está configurado; si no está disponible se indica expresamente. Tarifas y métodos de pago se muestran cuando REVE los publica. El precio aplicable depende de la tarifa, el conector y tu contrato o aplicación. Los estados recientes requieren el servicio REVE configurado; si falla se indica que no se han confirmado. Los servicios sin datos no se infieren del nombre.</p><p class="ayuda">Irlanda y Reino Unido: puedes planificar sus tramos de carretera. Los cruces en ferry o tren se planifican por separado; no se incluyen reservas, horarios ni coste de la travesía.</p></details></details>
 </section>
 <section id="datos" class="panel oculto">
   <div id="barra"><div class="titulos-ruta"><p id="localidades-ruta"></p><h2>Ruta seleccionada</h2></div><div class="acciones-ruta"><button id="abrir" class="oculto" aria-label="Editar viaje">editar</button><button id="plegar" aria-label="Plegar resultados" aria-expanded="true">−</button></div></div>
@@ -3116,7 +3116,7 @@ function mostrarOpcion(sesion, op) {
       li.append(titulo, meta);
       return {km, minOSRM, li, meta, pos, nombre:titulo.textContent};
     };
-    const mostrarPunto = ({li, pos, nombre, esOrigen = false, recarga}, numero) => {
+    const mostrarPunto = ({li, pos, nombre, esOrigen = false, recarga, minutosRecarga}, numero) => {
       const boton = document.createElement("button");
       boton.type = "button";
       boton.className = "numero-parada";
@@ -3129,6 +3129,15 @@ function mostrarOpcion(sesion, op) {
         $("preparar").focus({preventScroll:true});
       };
       if (!esOrigen && !li.querySelector("a.wz")) { const w = document.createElement("a"); w.className = "wz"; w.href = en.waze(pos); w.target = "_blank"; w.rel = "noopener"; w.textContent = "Ir aquí con Waze"; w.setAttribute("aria-label", "Llegar a " + nombre + " con Waze"); li.appendChild(w); }
+      if (!esOrigen && (recarga || li.classList.contains('via'))) {
+        const cerca = document.createElement('a');
+        cerca.className = 'boton-cerca'; cerca.textContent = 'CERCA';
+        cerca.href = new URL('cerca/', location.href).href + '?' + new URLSearchParams({lat:String(pos[1]),lon:String(pos[0]),nombre,...(recarga && Number.isFinite(minutosRecarga) && minutosRecarga>0 ? {recarga:String(minutosRecarga)} : {})});
+        cerca.target = '_blank'; cerca.rel = 'noopener';
+        cerca.setAttribute('aria-label', 'CERCA: restaurantes y lugares de interés alrededor de ' + nombre);
+        const titulo = li.querySelector('strong');
+        if(titulo){const fila=document.createElement('div');fila.className='titulo-con-cerca';titulo.replaceWith(fila);fila.append(titulo,cerca);}else li.append(cerca);
+      }
       li.prepend(boton);
       ol.appendChild(li);
     };
@@ -3164,7 +3173,7 @@ function mostrarOpcion(sesion, op) {
       acciones.append(botonFavorito({id:String(p.id).startsWith("reve:") ? p.id : "ocm:"+p.id,nombre:p.nombre,pos:p.pos,operador:p.op,kw:p.kw}));
       if(globalThis.ReveInfo) { const detalle=globalThis.ReveInfo.ficha(p);if(detalle)li.appendChild(detalle); }
       li.append(acciones, accionesNavegacionEC(p));
-      items.push({km:p.km, minOSRM:p.minOSRM, li, meta:m, pos:p.pos, nombre:p.nombre, recarga:true});
+      items.push({km:p.km, minOSRM:p.minOSRM, li, meta:m, pos:p.pos, nombre:p.nombre, recarga:true, minutosRecarga:p.minutos});
     });
     vias.forEach((v, i) => {
       const numero = i + 1 + plan.paradas.filter(p => p.km <= v.km).length;
