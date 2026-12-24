@@ -2388,6 +2388,7 @@ $("abrir").onclick = () => vista("form");
 $("marca-inicio").onclick = () => { vista("form"); $("formulario").scrollTop = 0; };
 $("ver-mapa").onclick = () => vista("explorar");
 function nuevaRuta() {
+  olvidarCalculo();
   $("aviso-precios").hidden = true;
   cerrarSugerencias(); cancelarUbicacionPendiente(); modoElegir = false;
   origenFijo = null; destinoFijo = null; destinoPrevioIdaVuelta = null;
@@ -2638,8 +2639,80 @@ function explicarEquilibrio(e, margen) {
   return e.equilibrada === e.recomendada ? criterio :
     criterio + ` También destacamos la opción de menor consumo dentro de tu margen del ${margen} %.`;
 }
+
+const CACHE_VIAJE = "rutaev:viaje-en-curso:1";
+let ultimoCalculo = null;
+function datosDelViaje() {
+  const campos = {};
+  for (const id of [...PREFS,"origen","destino","vias","soc","ida-vuelta","tempAuto","desn","solo-con-precio","mostrar-precios"]) {
+    const campo = $(id); campos[id] = campo.type === "checkbox" ? campo.checked : campo.value;
+  }
+  return {campos, origen:fijoValido($("origen"),origenFijo), destino:fijoValido($("destino"),destinoFijo), puntos:puntosGuardados()};
+}
+function claveDelViaje(datos) {
+  // La localidad resuelta después de calcular no cambia las coordenadas del viaje.
+  const extremo = p => p ? {texto:p.texto,pos:p.pos} : null;
+  return JSON.stringify({...datos,origen:extremo(datos.origen),destino:extremo(datos.destino)});
+}
+function recuperarCalculo(datos) {
+  if (!ultimoCalculo || ultimoCalculo.clave !== claveDelViaje(datos) || ultimoCalculo.claveOCM !== $("ocmKey").value.trim()) return false;
+  if (ultimoCalculo.opcion.plan.paradas.some(p => globalThis.ReveInfo?.evitada(p))) return false;
+  if (!hayDatos) mostrarOpcion(ultimoCalculo.sesion,ultimoCalculo.opcion);
+  else { estado(""); vista("datos"); setTimeout(centrarRuta,80); }
+  return true;
+}
+function conservarViaje() {
+  if (!ultimoCalculo) return false;
+  try {
+    const {sesion,opcion,datos} = ultimoCalculo;
+    const copia = {version:1,fecha:Date.now(),sesion:{...sesion,eleccion:null},opcion:sesion.opciones.indexOf(opcion),datos,
+      formulario:datosDelViaje(),destinoPrevioIdaVuelta,scroll:$("datos").scrollTop,
+      plegado:$("datos").classList.contains("plegado"),abiertos:[...$("res").querySelectorAll("details")].map(d=>d.open)};
+    const texto = JSON.stringify(copia,(_,v)=>v===Infinity?"__rutaev_infinito__":v);
+    sessionStorage.setItem(CACHE_VIAJE,texto);
+    return sessionStorage.getItem(CACHE_VIAJE) === texto;
+  } catch { return false; }
+}
+function olvidarCalculo() {
+  ultimoCalculo = null;
+  try { sessionStorage.removeItem(CACHE_VIAJE); } catch {}
+}
+function restaurarViaje() {
+  if (ultimoCalculo || hayDatos) return;
+  let copia;
+  try { copia=JSON.parse(sessionStorage.getItem(CACHE_VIAJE)||"null",(_,v)=>v==="__rutaev_infinito__"?Infinity:v); } catch { return; }
+  if (!copia || copia.version!==1 || !Number.isFinite(copia.fecha) || Date.now()-copia.fecha>86400000) return;
+  const {sesion,datos,formulario} = copia;
+  if (!sesion?.opciones?.length || !sesion.opciones[copia.opcion] || !datos?.campos || !formulario?.campos) return;
+  try {
+    for (const [id,valor] of Object.entries(formulario.campos)) {
+      if (![...PREFS,"origen","destino","vias","soc","ida-vuelta","tempAuto","desn","solo-con-precio","mostrar-precios"].includes(id)) continue;
+      const campo=$(id); if(campo.type==="checkbox")campo.checked=valor===true;else campo.value=String(valor);
+    }
+    origenFijo=formulario.origen; destinoFijo=formulario.destino;
+    seleccionDirecciones.delete($("origen")); seleccionDirecciones.delete($("destino"));
+    if(origenFijo)seleccionDirecciones.set($("origen"),origenFijo);
+    if(destinoFijo)seleccionDirecciones.set($("destino"),destinoFijo);
+    restaurarPuntos(formulario.puntos); destinoPrevioIdaVuelta=copia.destinoPrevioIdaVuelta;
+    pintaSoc(); actualizarResumenes(); pintarPuntos();
+    const verificadas=sesion.opciones.filter(o=>!o.plan.paradas.length||o.plan.paradas.every(p=>p.confirmacionREVE));
+    sesion.eleccion=elegirRutas(verificadas.length?verificadas:sesion.opciones,sesion.margen);
+    const opcion=sesion.opciones[copia.opcion];
+    ultimoCalculo={sesion,opcion,datos,clave:claveDelViaje(datos),claveOCM:$("ocmKey").value.trim()};
+    mostrarOpcion(sesion,opcion);
+    [...$("res").querySelectorAll("details")].forEach((d,i)=>d.open=Boolean(copia.abiertos?.[i]));
+    if(copia.plegado)$("plegar").click();
+    requestAnimationFrame(()=>{$("datos").scrollTop=copia.scroll||0;});
+  } catch { olvidarCalculo(); }
+}
+addEventListener("pageshow",restaurarViaje);
+addEventListener("pagehide",()=>{if(ultimoCalculo)conservarViaje();});
+
 $("buscar-sin-precio").onclick = () => { $("solo-con-precio").checked = false; $("calc").click(); };
 $("calc").onclick = async () => {
+  const datosCalculo = datosDelViaje();
+  if (recuperarCalculo(datosCalculo)) return;
+  const claveOCMCalculo = $("ocmKey").value.trim();
   globalThis.ReveInfo?.iniciarPrueba();
   ocultarProgresoCargadores();
   try {
@@ -2874,6 +2947,7 @@ $("calc").onclick = async () => {
     const verificadasREVE = sesion.opciones.filter(o => !o.plan.paradas.length || o.plan.paradas.every(p => p.confirmacionREVE));
     sesion.eleccion = elegirRutas(verificadasREVE.length ? verificadasREVE : sesion.opciones, margen);
     guardarPrefs();
+    ultimoCalculo = {sesion,opcion:sesion.eleccion.recomendada,datos:datosCalculo,clave:claveDelViaje(datosCalculo),claveOCM:claveOCMCalculo};
     mostrarOpcion(sesion, sesion.eleccion.recomendada);
     progresoCargadores(100);
   } catch (e) { ocultarProgresoCargadores(); fallo(e.message); $("aviso-precios").hidden = e.codigo !== "PRECIOS_INCOMPLETOS"; } finally { $("calc").disabled = false; }
@@ -2967,6 +3041,7 @@ function pintarFavoritos() {
   actualizarBotonesFavoritos();
 }
 function mostrarOpcion(sesion, op) {
+    if (ultimoCalculo?.sesion === sesion) ultimoCalculo.opcion = op;
     const {a, b, P, minVia} = sesion;
     const {r, acum, vias, perfil, plan, notaDesnivel} = op;
     const localidades = $("localidades-ruta");
@@ -3133,7 +3208,13 @@ function mostrarOpcion(sesion, op) {
         const cerca = document.createElement('a');
         cerca.className = 'boton-cerca'; cerca.textContent = 'CERCA';
         cerca.href = new URL('cerca/', location.href).href + '?' + new URLSearchParams({lat:String(pos[1]),lon:String(pos[0]),nombre,...(recarga && Number.isFinite(minutosRecarga) && minutosRecarga>0 ? {recarga:String(minutosRecarga)} : {})});
-        cerca.target = '_blank'; cerca.rel = 'noopener';
+        cerca.target = '_self';
+        cerca.onclick = e => {
+          if (!conservarViaje()) {
+            e.preventDefault();
+            alert('No se ha podido conservar la ruta en esta pestaña. Libera espacio del navegador e inténtalo de nuevo.');
+          }
+        };
         cerca.setAttribute('aria-label', 'CERCA: restaurantes y lugares de interés alrededor de ' + nombre);
         const titulo = li.querySelector('strong');
         if(titulo){const fila=document.createElement('div');fila.className='titulo-con-cerca';titulo.replaceWith(fila);fila.append(titulo,cerca);}else li.append(cerca);
@@ -3210,6 +3291,7 @@ function mostrarOpcion(sesion, op) {
     }
     hayDatos = true; $("datos").classList.remove("plegado"); $("plegar").textContent = "−"; $("plegar").setAttribute("aria-expanded","true"); vista("datos"); setTimeout(centrarRuta, 80);
     guardarViaje({o: sesion.origenTexto, d: sesion.destinoTexto, idaVuelta:sesion.idaVuelta, soc: sesion.socIni, km: Math.round(r.total), p: plan.paradas.length, v: sesion.viasTexto, vp:sesion.puntosTexto, op:sesion.op, dp: sesion.dp});
+    if (ultimoCalculo?.sesion === sesion) conservarViaje();
 }
 </script>
 <script>pintarFavoritos();</script>

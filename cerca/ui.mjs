@@ -74,12 +74,11 @@ $('categoria').onchange=pintar;$('soloViables').onchange=pintar;
 
 const rutaViaje=/\/cerca\/(?:index\.html)?$/.test(location.pathname)?new URL('../',location.href).href:new URL('/ruta/',location.origin).href;
 $('volver').href=rutaViaje;
-// La página se abre desde el viaje en otra pestaña. Cerrarla devuelve su estado intacto.
+// CERCA se abre en la misma pestaña: el historial conserva la ruta, no otra búsqueda.
 $('volver').onclick=e=>{
  e.preventDefault();
- const desdeLaApp=(()=>{try{return new URL(document.referrer).origin===location.origin;}catch{return false;}})();
+ const desdeLaApp=(()=>{try{const anterior=new URL(document.referrer),ruta=new URL(rutaViaje);return anterior.origin===ruta.origin&&anterior.pathname===ruta.pathname;}catch{return false;}})();
  if(desdeLaApp&&history.length>1){history.back();return;}
- window.close();
- // Apertura manual: algunos navegadores impiden cerrar una pestaña no abierta por la app.
- setTimeout(()=>{if(!window.closed)location.assign(rutaViaje);},200);
+ // Safari puede descartar la página: el planificador recupera su copia de esta pestaña.
+ location.replace(rutaViaje);
 };
